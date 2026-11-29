@@ -10,10 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 8118613445702135705}
   - component: {fileID: 1056199698445007081}
-  - component: {fileID: 3849545232998924333}
   - component: {fileID: 6273183642163060798}
   m_Layer: 0
-  m_Name: Tile
+  m_Name: Base Tile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -94,22 +93,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &3849545232998924333
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1294652267589978681}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 63b60da11914a694c8eec7eb8c5399c5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tile
-  Basecolor: {r: 0.21097177, g: 0.93962264, b: 0.3264016, a: 1}
-  Offsetcolor: {r: 0.6401922, g: 0.9245283, b: 0.6880508, a: 1}
-  Renderer: {fileID: 1056199698445007081}
-  highlight: {fileID: 3406944956451807568}
 --- !u!61 &6273183642163060798
 BoxCollider2D:
   m_ObjectHideFlags: 0

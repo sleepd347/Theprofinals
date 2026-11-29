@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &8080198837061550467
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1294652267589978681, guid: 018038e08647ca745b2cda016998a257, type: 3}
+      propertyPath: m_Name
+      value: Grass Tile
+      objectReference: {fileID: 0}
+    - target: {fileID: 8118613445702135705, guid: 018038e08647ca745b2cda016998a257, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8118613445702135705, guid: 018038e08647ca745b2cda016998a257, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8118613445702135705, guid: 018038e08647ca745b2cda016998a257, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8118613445702135705, guid: 018038e08647ca745b2cda016998a257, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8118613445702135705, guid: 018038e08647ca745b2cda016998a257, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8118613445702135705, guid: 018038e08647ca745b2cda016998a257, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8118613445702135705, guid: 018038e08647ca745b2cda016998a257, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8118613445702135705, guid: 018038e08647ca745b2cda016998a257, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8118613445702135705, guid: 018038e08647ca745b2cda016998a257, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8118613445702135705, guid: 018038e08647ca745b2cda016998a257, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1294652267589978681, guid: 018038e08647ca745b2cda016998a257, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -7469775477739463030}
+  m_SourcePrefab: {fileID: 100100000, guid: 018038e08647ca745b2cda016998a257, type: 3}
+--- !u!1 &6873975632855458003 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3406944956451807568, guid: 018038e08647ca745b2cda016998a257, type: 3}
+  m_PrefabInstance: {fileID: 8080198837061550467}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7049581923828419514 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1294652267589978681, guid: 018038e08647ca745b2cda016998a257, type: 3}
+  m_PrefabInstance: {fileID: 8080198837061550467}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &-7469775477739463030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7049581923828419514}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82f1b7d9026c4114996fdda64d59564b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrassTile
+  Basecolor: {r: 0.36441997, g: 0.98490566, b: 0.27317193, a: 1}
+  Offsetcolor: {r: 0.726571, g: 1, b: 0.68490565, a: 1}
+  Renderer: {fileID: 9118313767529380202}
+  highlight: {fileID: 6873975632855458003}
+--- !u!212 &9118313767529380202 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 1056199698445007081, guid: 018038e08647ca745b2cda016998a257, type: 3}
+  m_PrefabInstance: {fileID: 8080198837061550467}
+  m_PrefabAsset: {fileID: 0}
