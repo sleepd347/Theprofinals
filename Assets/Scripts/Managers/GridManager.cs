@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEditor.Tilemaps;
 using UnityEngine;
 
 public class GridManager : MonoBehaviour
@@ -11,13 +14,18 @@ public class GridManager : MonoBehaviour
 
     public Transform cam; //just to transform the main cameras location. 
 
-    private void Start()
+    private Dictionary<Vector2, Tile> tiles; 
+    //Declares a new class where I can store tiles. *So Dictionary assings a "key" to each of its individual data(I thinks?) which allows for easy lookup/grabbing certain data. In this case, my key is the (x,y) coordinates. I ask for the tile at (5,3) and it gives me the tile at (5,3). I think that's how it works.
+
+    public static GridManager Instance;
+
+    private void Awake()
     {
-        GenerateGrid();
-        //was wondering why it wasn't spawning the board(was because I didn't have anything to call on GenerateGrid())
+        Instance = this; //just easy way to make it so that other scripts(namely GameManager) can reference Gridmanager.
     }
-    void GenerateGrid()
+    public void GenerateGrid()
     {
+        tiles = new Dictionary<Vector2, Tile>(); //this is when we actually build the tiles dictionary. So far, it's just been declared as a thing, but now we actually build the dictionary called tiles.
         for (int x = 0; x < width; x++) //For each x less than the width, repeat that many times.
         {
             for (int y = 0; y < height; y++) //combined with the x<width function, this gives us a total of width x height amount of positions/coordinates.
@@ -32,9 +40,23 @@ public class GridManager : MonoBehaviour
                 //If the remainder = 0, its even, if we get a remainder of 1, its' odd.
                 //isOffset returns true for when SPECIFICALLY either x or y is odd and the other variable is even. If both x and y is odd/even, it returns false.
                 SpawnedTile.Init(x,y);
+
+                tiles[new Vector2(x, y)] = SpawnedTile; //This throws all of the spawned tiles into the the tiles dictionary with their actual x and y positions recorded.
             }
         }
         cam.transform.position = new Vector3(width/2f - 0.5f, height/2f - 0.5f, -10);
         //This one's in charge of just centering the camera, sure I could also manually move the tiles/board to fit the camera but then the coordinates of each tile would be a wonky number. By moving the cam instead, we can keep (0,0) as the starting point.
+        GameManager.instance.ChangeState(GameState.SpawnHeroes);
+    }
+
+    public Tile GetHeroSpawnTile()
+    {
+        return tiles.Where(t => t.Key.x < width / 2 && t.Value.Walkable).OrderBy(t => Random.value).First().Value;
+        //so this finds all the tiles where the x is less than half the width, take the walkable ones, and then assigns a random value to those tiles and returns whicher tile is first/lowest?
+        //the (t=>t.Key.x) part means it goes through all the entries we have in our tiles dictionary? So we filter out all the tiles where x < width/2, then we check if their marked as Walkable, and we take that final batch and shuffle.
+    }
+    public Tile GetEnemySpawnTile()
+    {
+        return tiles.Where(t => t.Key.x > width / 2 && t.Value.Walkable).OrderBy(t => Random.value).First().Value;
     }
 }

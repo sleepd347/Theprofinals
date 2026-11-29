@@ -82,10 +82,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82f1b7d9026c4114996fdda64d59564b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GrassTile
-  Basecolor: {r: 0.36441997, g: 0.98490566, b: 0.27317193, a: 1}
-  Offsetcolor: {r: 0.726571, g: 1, b: 0.68490565, a: 1}
   Renderer: {fileID: 9118313767529380202}
   highlight: {fileID: 6873975632855458003}
+  isWalkable: 1
+  OccupiedUnit: {fileID: 0}
+  Basecolor: {r: 0.36441997, g: 0.98490566, b: 0.27317193, a: 1}
+  Offsetcolor: {r: 0.726571, g: 1, b: 0.68490565, a: 1}
 --- !u!212 &9118313767529380202 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 1056199698445007081, guid: 018038e08647ca745b2cda016998a257, type: 3}

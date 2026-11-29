@@ -26,15 +26,20 @@ public class GameManager: MonoBehaviour
         switch(newState)
         {
             case GameState.GenerateGrid:
+                GridManager.Instance.GenerateGrid();
                 break;
             case GameState.SpawnHeroes:
+                UnitManager.Instance.SpawnHeroes();
                 break;
             case GameState.SpawnEnemies:
+                UnitManager.Instance.SpawnEnemies();
+                break;
+            case GameState.HeroesTurn:
                 break;
             case GameState.EnemiesTurn:
                 break;
             default:
-                throw new ArgumentOutOfRangeException(nameof(newState), newState, null);
+                throw new ArgumentOutOfRangeException(nameof(newState), newState, null); //ok I dont know what this last part(the throw new argument) of it does right now.
         }
     }
 }

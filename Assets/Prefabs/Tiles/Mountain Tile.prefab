@@ -95,3 +95,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MountainTile
   Renderer: {fileID: 5337044691013718237}
+  highlight: {fileID: 7782074720340396388}
+  isWalkable: 0
+  OccupiedUnit: {fileID: 0}
+--- !u!1 &7782074720340396388 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3406944956451807568, guid: 018038e08647ca745b2cda016998a257, type: 3}
+  m_PrefabInstance: {fileID: 4951881345693493300}
+  m_PrefabAsset: {fileID: 0}
