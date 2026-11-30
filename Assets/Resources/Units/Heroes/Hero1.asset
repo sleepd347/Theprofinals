@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Hero1
   m_EditorClassIdentifier: Assembly-CSharp::ScriptableUnits
   Faction: 0
+  UnitPrefab: {fileID: 6194442494886504979, guid: 3f8f4acfa6b03324a8c0510e00112150, type: 3}

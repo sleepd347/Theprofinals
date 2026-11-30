@@ -105,3 +105,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hero1
   OccupiedTile: {fileID: 0}
+  Faction: 0
+  UnitName: Half a rhombi

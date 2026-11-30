@@ -85,6 +85,7 @@ MonoBehaviour:
   Renderer: {fileID: 9118313767529380202}
   highlight: {fileID: 6873975632855458003}
   isWalkable: 1
+  Tilename: Grass
   OccupiedUnit: {fileID: 0}
   Basecolor: {r: 0.36441997, g: 0.98490566, b: 0.27317193, a: 1}
   Offsetcolor: {r: 0.726571, g: 1, b: 0.68490565, a: 1}

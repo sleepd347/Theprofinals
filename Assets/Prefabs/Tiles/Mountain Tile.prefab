@@ -97,6 +97,7 @@ MonoBehaviour:
   Renderer: {fileID: 5337044691013718237}
   highlight: {fileID: 7782074720340396388}
   isWalkable: 0
+  Tilename: Mountain
   OccupiedUnit: {fileID: 0}
 --- !u!1 &7782074720340396388 stripped
 GameObject:

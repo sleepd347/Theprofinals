@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Enemy1
   m_EditorClassIdentifier: Assembly-CSharp::ScriptableUnits
   Faction: 1
-  UnitPrefab: {fileID: 0}
+  UnitPrefab: {fileID: 5427817483252893334, guid: bae19ba739b69be48a5f73bd2893b033, type: 3}

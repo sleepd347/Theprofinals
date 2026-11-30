@@ -105,3 +105,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy1
   OccupiedTile: {fileID: 0}
+  Faction: 1
+  UnitName: Infinite corners

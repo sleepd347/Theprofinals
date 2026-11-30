@@ -5,5 +5,7 @@ public class BaseUnit : MonoBehaviour
     //BaseUnit -> BaseHero/BaseEnemy -> Hero()/Enemy()
 {
     public Tile OccupiedTile;
+    public Faction Faction;
+    public string UnitName;
 
 }

@@ -10,6 +10,8 @@ public class UnitManager : MonoBehaviour
 
     private List<ScriptableUnits> units;
 
+    public BaseHero selectedhero;
+
     private void Awake()
     {
         Instance = this;
@@ -52,5 +54,10 @@ public class UnitManager : MonoBehaviour
         return (T)units.Where(u => u.Faction == faction).OrderBy(o => Random.value).First().UnitPrefab; //tf?
         //ok uh so we're going through the "Units" list, looking for all the units with the specified faction, shuffle(?) them around and return the prefab of whichever one ends up being "first"?
         //This is the one responsible for yoinking a random Hero unit from the units list.
+    }
+    public void Setselectedhero(BaseHero hero)
+    {
+        selectedhero = hero;
+        MenuManager.instance.ShowSelectedHero(hero);
     }
 }
