@@ -10,6 +10,8 @@ public abstract class Tile: MonoBehaviour
 
     [SerializeField] private bool isWalkable;
 
+    public bool CanMoveHere; //Im thinking just use this as a check for when we click on a tile to see if we can actually move there.
+
     public string Tilename;
 
     public BaseUnit OccupiedUnit; //Tracks which specific unit is actually on the tile if there is one, if nobody is on the tile its set to null.
@@ -38,25 +40,26 @@ public abstract class Tile: MonoBehaviour
         {
             return;
         }
-        if (OccupiedUnit != null)
+        if (OccupiedUnit != null) //If you select a tile and there is in fact a unit on it.
         {
             if (OccupiedUnit.Faction == Faction.Hero) UnitManager.Instance.Setselectedhero((BaseHero)OccupiedUnit); //Basically if you click on a unit and its from the Hero faction, return that to the Setselectedhero in MenuManager.
-            else
+            else //if the unit isnt a part of the hero faction, aka a enemy.
             {
-                if (UnitManager.Instance.selectedhero != null)
+                if (UnitManager.Instance.selectedhero != null) //it checks if you have selected a hero? again? 
                 {
-                    var enemy = (BaseEnemy)OccupiedUnit;
-                    Destroy (enemy.gameObject);
-                    UnitManager.Instance.Setselectedhero(null);
+                    var enemy = (BaseEnemy)OccupiedUnit; //set the unit on that tile to BaseEnemy from BaseUnit? Well its specifying/highlighting the fact whatever that unit you clicked on is a BaseEnemy?
+                    Destroy (enemy.gameObject); //Destroys/kills the enemy.
+                    UnitManager.Instance.Setselectedhero(null); //after you make move, you deselect the hero.
                 }
             }
         }
         else
         {
-            if (UnitManager.Instance.selectedhero != null && Walkable)
+            if (UnitManager.Instance.selectedhero != null && Walkable && CanMoveHere == true) //Checks if you have a hero selected + if the tile you clicked on is walkable. //Also made it so it checks whether you can move to the tile via CanMoveHere.
             {
-                SetUnit(UnitManager.Instance.selectedhero);
-                UnitManager.Instance.Setselectedhero(null) ;
+                SetUnit(UnitManager.Instance.selectedhero); //Calls SetUnit on the hero you selected, so that hero moves to the tile.
+                UnitManager.Instance.Setselectedhero(null) ; //Deselects the hero after you make the move, otherwise it would always be set to that hero.
+                CanMoveHere = false; //Well should reset CanMoveHere so the tiles we move to aren't permanently accessible.
             }
         }
     }

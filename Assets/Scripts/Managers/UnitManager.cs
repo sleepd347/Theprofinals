@@ -59,5 +59,6 @@ public class UnitManager : MonoBehaviour
     {
         selectedhero = hero;
         MenuManager.instance.ShowSelectedHero(hero);
+        Hero1.Instance.MoveCheck(); //Just make it call MoveCheck as well when we run Setselectedhero.
     }
 }
