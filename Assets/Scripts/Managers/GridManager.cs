@@ -61,10 +61,17 @@ public class GridManager : MonoBehaviour
     }
     public Tile GetTileAtPosition(Vector2 position) //takes (x,y) position and returns the tile at that location.
     {
-        if (tiles.TryGetValue(position, out var tile)) //Ok this checks the dictionary for if we have a tile at the position we got from Hero1.
+        if (tiles.TryGetValue(position, out var tile)) //Ok this checks the Tile dictionary for if we have a tile at the position we got from Hero1.
         {
-            return tile; //pulls out the actual tile at that coordinate and sends it back to Hero1.
+            return tile; //pulls out the actual tile(not just coords) from the dictionary at that coordinate and sends it back to Hero1.
         }
         return null;
+    }
+    public Tile ResetTiles(bool Moved = false)
+    {
+        if(Moved == true)
+        {
+           tiles.CanMoveHere = false;
+        }
     }
 }
