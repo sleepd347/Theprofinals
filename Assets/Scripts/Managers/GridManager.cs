@@ -71,7 +71,11 @@ public class GridManager : MonoBehaviour
     {
         if(Moved == true)
         {
-           tiles.CanMoveHere = false;
+            foreach (var tile in tiles.Values)
+            {
+                tile.CanMoveHere = false; //resets all the tiles to not be able to move to them.
+            }
         }
+        return null;
     }
 }

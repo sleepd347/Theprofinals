@@ -62,6 +62,7 @@ public abstract class Tile: MonoBehaviour
                 SetUnit(UnitManager.Instance.selectedhero); //Calls SetUnit on the hero you selected, so that hero moves to the tile.
                 UnitManager.Instance.Setselectedhero(null) ; //Deselects the hero after you make the move, otherwise it would always be set to that hero. 
                 Hero1.Instance.MoveCheck( false);//Well should reset CanMoveHere so the tiles we move to aren't permanently accessible.
+                GridManager.Instance.ResetTiles(true); //Resets all the tiles to not be able to move to them after you make a move, otherwise it would always be set to that hero.
             }
         }
     }
