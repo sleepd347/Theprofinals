@@ -10,6 +10,7 @@ public abstract class Tile: MonoBehaviour
     [SerializeField] private GameObject attackHighlight;
 
     [SerializeField] private bool isWalkable;
+    public bool isAttackable;
 
     public bool CanMoveHere; //Im thinking just use this as a check for when we click on a tile to see if we can actually move there.
 
