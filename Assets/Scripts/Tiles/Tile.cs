@@ -7,6 +7,7 @@ public abstract class Tile: MonoBehaviour
     //The SerializeField makes it so that the Unity inspector will actually have it? Without SerializeField, only things set to public will show up. 
 
     [SerializeField] private GameObject highlight;
+    [SerializeField] private GameObject attackHighlight;
 
     [SerializeField] private bool isWalkable;
 
@@ -27,7 +28,10 @@ public abstract class Tile: MonoBehaviour
         //I'm not too sure on what this does? I'm pretty sure it's just tracking whether our mouse hits each tiles collider, and if it does the highlight appears.
         MenuManager.instance.ShowTileInfo(this);
     }
-
+    public void Attack()
+    {
+        attackHighlight.SetActive(true);
+    }
     private void OnMouseExit()
     {
         highlight.SetActive(false);
