@@ -19,6 +19,14 @@ public class Hero1 : BaseHero //This is where we deal with individual difference
         new Vector2(-2,-1)
     }; //Array of the positions I want the hero to be able to move to, relative to its current positon ofc.
 
+    Vector2[] Attackpositions =
+    {
+        new Vector2(1,0),
+        new Vector2(-1,0),
+        new Vector2(0,1),
+        new Vector2(0,-1)
+    }; 
+
     public void MoveCheck(bool Stillmoving)
     {
         Vector2 currentPosition = OccupiedTile.transform.position; //OccupiedTile.transform.position already gives us the units current tile.

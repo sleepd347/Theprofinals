@@ -7,17 +7,23 @@ public abstract class Tile: MonoBehaviour
     //The SerializeField makes it so that the Unity inspector will actually have it? Without SerializeField, only things set to public will show up. 
 
     [SerializeField] private GameObject highlight;
-    [SerializeField] private GameObject attackHighlight;
+    public GameObject attackHighlight;
 
     [SerializeField] private bool isWalkable;
     public bool isAttackable;
+    public static Tile Instance;
 
     public bool CanMoveHere; //Im thinking just use this as a check for when we click on a tile to see if we can actually move there.
 
     public string Tilename;
-
+    public bool Attacking = false;
     public BaseUnit OccupiedUnit; //Tracks which specific unit is actually on the tile if there is one, if nobody is on the tile its set to null.
     public bool Walkable => isWalkable && OccupiedUnit == null; //you can move to the tile if it is listed as a isWalkable tile and there is no units on it currently(OccupiedUnit == null).
+
+    public virtual void Awake()
+    {
+        Instance = this;
+    }
     public virtual void Init(int x, int y) //by using 'virtual' I make it so that while this functions till runs on all the tiles, individual tiles can override it?
         //In this case, the mountain tiles don't need that checkerboard pattern?
     {
@@ -25,19 +31,24 @@ public abstract class Tile: MonoBehaviour
     }
     private void OnMouseEnter()
     {
-        highlight.SetActive(true);
+        BasicAttack.Instance.HoveringOverthis = this;
+        if (BasicAttack.Instance.isAttacking == true)
+        {
+            BasicAttack.Instance.AttackCheck();
+        }
+        else
+        {
+            highlight.SetActive(true);
+        }
         //I'm not too sure on what this does? I'm pretty sure it's just tracking whether our mouse hits each tiles collider, and if it does the highlight appears.
         MenuManager.instance.ShowTileInfo(this);
-    }
-    public void Attack()
-    {
-        attackHighlight.SetActive(true);
     }
     private void OnMouseExit()
     {
         highlight.SetActive(false);
         //I'm assuming this one is then if no mouse is on tile, it turns off the highlight. Lest we want the highlight to be on for every tile always.
         MenuManager.instance.ShowTileInfo(null);
+        attackHighlight.SetActive(false);
     }
     private void OnMouseDown()
     {

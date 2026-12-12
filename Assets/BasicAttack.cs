@@ -1,17 +1,43 @@
+using System.Collections.Generic;
+using System.Linq;
+using Unity.VisualScripting;
+using UnityEditor.Experimental.GraphView;
+using UnityEditor.Tilemaps;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
 public class BasicAttack : MonoBehaviour
 {
-	public static Instance BasicAttack;
+    public bool isAttacking = false;
+    public static BasicAttack Instance;
+    public Tile HoveringOverthis;
 
-	private void Awake()
-	{
-		Instance = this;
-	}
-	// if click on attack button, track mouse button and mark the tiles its on,to the left/right, up or down as "Attackable Tiles"? Gotta make a new function for Attackable tiles then to make it so that if enemy on attackable tile ON mouse down, destroy?
-	private void OnMouseEnter()
-	{
-		centerTile = new Vector2 current.mouse.position;
-		NoncenterTile = centerTile + 
-	}
+    private void Awake()
+    {
+        Instance = this;
+    }
+    public void Attack()
+    {
+        isAttacking = !isAttacking;
+    }
+    Vector2[] Attackpositions =
+    {
+        new Vector2(0,0),
+        new Vector2(1,0),
+        new Vector2(-1,0),
+        new Vector2(0,1),
+        new Vector2(0,-1)
+    };
+    public void AttackCheck()
+    {
+        foreach (var attack in Attackpositions)
+        {
+            Vector2 centertile = HoveringOverthis.transform.position;
+            Vector2 attacktiles = centertile + attack;
+            Tile attacking = GridManager.Instance.GetTileAtPosition(attacktiles);
+            attacking.attackHighlight.SetActive(true);
+        }
+
+    }
 }
